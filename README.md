@@ -39,7 +39,7 @@ Other features include:
 Academic student project.
 
 ## Live Link
-The project is currently run locally using Visual Studio Code and Live Server. It does not have a confirmed public deployment link.
+https://eljaydups.github.io/philhealth-client-verification-cunada/
 
 ## Project Note
 This website is developed for academic demonstration purposes. It uses sample client information and is not connected to the official PhilHealth database. It does not perform actual PhilHealth membership verification, registration, or YAKAP enrollment.
