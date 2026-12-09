@@ -47,8 +47,24 @@ const clients = [
         lastName: "Lopez",
         philhealthId: "12-778899001-3",
         registered: true
+    },
+    {
+        firstName: "Leo Jay",
+        middleName: "Dupeno",
+        lastName: "Cunada",
+        philhealthId: "12-456789123-4",
+        registered: true
     }
+    
+{
+    firstName: "Stella",
+    middleName: "",
+    lastName: "Brabo",
+    philhealthId: "12-667788990-1",
+    registered: true
+},
 ];
+
 
 
 /* =====================================
@@ -73,7 +89,6 @@ searchForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    // Get input values
     const firstName = firstNameInput.value.trim();
     const middleName = middleNameInput.value.trim();
     const lastName = lastNameInput.value.trim();
@@ -82,7 +97,6 @@ searchForm.addEventListener("submit", function(event) {
     const hasName = firstName || middleName || lastName;
     const hasId = philhealthId !== "";
 
-    // Check if all fields are empty
     if (!hasName && !hasId) {
         showError(
             "Empty Search",
@@ -91,7 +105,6 @@ searchForm.addEventListener("submit", function(event) {
         return;
     }
 
-    // Prevent using both search methods simultaneously
     if (hasName && hasId) {
         showError(
             "Invalid Search",
@@ -103,6 +116,7 @@ searchForm.addEventListener("submit", function(event) {
     let client = null;
 
     // SEARCH USING PHILHEALTH ID
+
     if (hasId) {
 
         client = clients.find(person =>
@@ -113,9 +127,9 @@ searchForm.addEventListener("submit", function(event) {
     }
 
     // SEARCH USING COMPLETE CLIENT NAME
+
     else {
 
-        // Validate complete name
         if (!firstName || !middleName || !lastName) {
             showError(
                 "Incomplete Name",
@@ -136,7 +150,8 @@ searchForm.addEventListener("submit", function(event) {
 
     }
 
-    // Display search result
+    // DISPLAY SEARCH RESULT
+
     if (client) {
         displayClient(client);
     } else {
@@ -161,6 +176,7 @@ function displayClient(client) {
         : "NO - NOT REGISTERED";
 
     // Escape text before inserting it into HTML
+
     const safe = value => String(value).replace(/[&<>"']/g, char => ({
         "&": "&amp;",
         "<": "&lt;",
@@ -233,6 +249,7 @@ function showNotFound() {
         </div>
 
     `;
+
 }
 
 
